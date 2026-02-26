@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Age Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #031323;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .calculator {
+            background-color: #87a8c9;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h3 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        input[type="date"] {
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-right: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: none;
+            background-color: #28a745;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <h3>Age Calculator</h3>
+
+    <input type="date" id="dob">
+    <button onclick="age()">Calculate</button>
+
+    <p id="result"></p>
+</div>
+
+<script>
+function age() {
+    const dobInput = document.getElementById("dob").value;
+    if (!dobInput) {
+        document.getElementById("result").innerText = "Please select a date";
+        return;
+    }
+    const dob = new Date(dobInput);
+    const today = new Date();
+    const diffTime = Math.abs(today - dob);
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    document.getElementById("result").innerText =
+        "You have lived for approximately " + diffDays + " days.";
+}
+</script>
+
+</body>
+</html>
